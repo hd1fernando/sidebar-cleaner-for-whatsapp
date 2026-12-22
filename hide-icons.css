@@ -1,0 +1,85 @@
+/* content.js grava em <html data-hide-icons="..."> os itens a esconder.
+   Cada item tem três regras:
+   1. pelo ícone (não depende do idioma), incluindo os contêineres que só
+      existem para o botão, para não sobrar espaço vazio;
+   2. pelo rótulo, os contêineres;
+   3. pelo rótulo, o próprio botão (vale também sem suporte a :has()).
+   O :not(#main header) preserva o cabeçalho da conversa, que tem seus
+   próprios botões de ligação.
+   Em Status, não use [data-icon^="status-"]: ícones de recibo de mensagem,
+   como status-check, podem usar o mesmo prefixo. */
+
+/* status */
+html[data-hide-icons~="status"] header:not(#main header) :has([data-icon="status-outline"], [data-icon="status-filled"], [data-icon="status-unread-outline"], [data-icon="status-refreshed"], [data-icon="status-filled-refreshed"]):not(
+    :has([data-icon]:not([data-icon="status-outline"], [data-icon="status-filled"], [data-icon="status-unread-outline"], [data-icon="status-refreshed"], [data-icon="status-filled-refreshed"]))
+) {
+    display: none !important;
+}
+html[data-hide-icons~="status"] header:not(#main header) :has(:is(button, [role="button"]):is([title="Status"], [aria-label="Status"])):not(
+    :has(:is(button, [role="button"]):not([title="Status"], [aria-label="Status"]))
+) {
+    display: none !important;
+}
+html[data-hide-icons~="status"] header:not(#main header) :is(button, [role="button"]):is([title="Status"], [aria-label="Status"]) {
+    display: none !important;
+}
+
+/* channels */
+html[data-hide-icons~="channels"] header:not(#main header) :has([data-icon^="newsletter"], [data-icon^="channel"]):not(
+    :has([data-icon]:not([data-icon^="newsletter"], [data-icon^="channel"]))
+) {
+    display: none !important;
+}
+html[data-hide-icons~="channels"] header:not(#main header) :has(:is(button, [role="button"]):is([title="Channels"], [aria-label="Channels"], [title="Canais"], [aria-label="Canais"], [title="Canales"], [aria-label="Canales"])):not(
+    :has(:is(button, [role="button"]):not([title="Channels"], [aria-label="Channels"], [title="Canais"], [aria-label="Canais"], [title="Canales"], [aria-label="Canales"]))
+) {
+    display: none !important;
+}
+html[data-hide-icons~="channels"] header:not(#main header) :is(button, [role="button"]):is([title="Channels"], [aria-label="Channels"], [title="Canais"], [aria-label="Canais"], [title="Canales"], [aria-label="Canales"]) {
+    display: none !important;
+}
+
+/* communities */
+html[data-hide-icons~="communities"] header:not(#main header) :has([data-icon^="communit"]):not(
+    :has([data-icon]:not([data-icon^="communit"]))
+) {
+    display: none !important;
+}
+html[data-hide-icons~="communities"] header:not(#main header) :has(:is(button, [role="button"]):is([title="Communities"], [aria-label="Communities"], [title="Comunidades"], [aria-label="Comunidades"])):not(
+    :has(:is(button, [role="button"]):not([title="Communities"], [aria-label="Communities"], [title="Comunidades"], [aria-label="Comunidades"]))
+) {
+    display: none !important;
+}
+html[data-hide-icons~="communities"] header:not(#main header) :is(button, [role="button"]):is([title="Communities"], [aria-label="Communities"], [title="Comunidades"], [aria-label="Comunidades"]) {
+    display: none !important;
+}
+
+/* calls */
+html[data-hide-icons~="calls"] header:not(#main header) :has([data-icon^="call"]):not(
+    :has([data-icon]:not([data-icon^="call"]))
+) {
+    display: none !important;
+}
+html[data-hide-icons~="calls"] header:not(#main header) :has(:is(button, [role="button"]):is([title="Calls"], [aria-label="Calls"], [title="Ligações"], [aria-label="Ligações"], [title="Chamadas"], [aria-label="Chamadas"], [title="Llamadas"], [aria-label="Llamadas"])):not(
+    :has(:is(button, [role="button"]):not([title="Calls"], [aria-label="Calls"], [title="Ligações"], [aria-label="Ligações"], [title="Chamadas"], [aria-label="Chamadas"], [title="Llamadas"], [aria-label="Llamadas"]))
+) {
+    display: none !important;
+}
+html[data-hide-icons~="calls"] header:not(#main header) :is(button, [role="button"]):is([title="Calls"], [aria-label="Calls"], [title="Ligações"], [aria-label="Ligações"], [title="Chamadas"], [aria-label="Chamadas"], [title="Llamadas"], [aria-label="Llamadas"]) {
+    display: none !important;
+}
+
+/* meta-ai */
+html[data-hide-icons~="meta-ai"] header:not(#main header) :has([data-icon^="meta-ai"]):not(
+    :has([data-icon]:not([data-icon^="meta-ai"]))
+) {
+    display: none !important;
+}
+html[data-hide-icons~="meta-ai"] header:not(#main header) :has(:is(button, [role="button"]):is([title="Meta AI"], [aria-label="Meta AI"], [title="Meta IA"], [aria-label="Meta IA"])):not(
+    :has(:is(button, [role="button"]):not([title="Meta AI"], [aria-label="Meta AI"], [title="Meta IA"], [aria-label="Meta IA"]))
+) {
+    display: none !important;
+}
+html[data-hide-icons~="meta-ai"] header:not(#main header) :is(button, [role="button"]):is([title="Meta AI"], [aria-label="Meta AI"], [title="Meta IA"], [aria-label="Meta IA"]) {
+    display: none !important;
+}

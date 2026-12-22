@@ -1,18 +1,25 @@
-# BlockWhatsAppStatus
+# Sidebar Cleaner for WhatsApp
 
-Extensão para Firefox (Manifest V2) que esconde o botão de Status do WhatsApp Web.
+Extensão para Firefox (Manifest V2) que esconde botões da barra lateral do WhatsApp Web, à escolha do usuário:
+Status, Channels, Communities, Calls e Meta AI.
 Publicada em https://addons.mozilla.org/addon/block-whatsapp-status/
 
 ## Arquitetura
 
-Não há JavaScript nem build. O `manifest.json` injeta `hide-status.css` em
-`https://web.whatsapp.com/*`. Prefira CSS a JS: a regra continua valendo quando
-o WhatsApp recria o elemento.
+Sem build nem dependências.
+
+- `defaults.js`: itens e valores padrão (só Status escondido). Usado pelo popup e pelo content script.
+- `popup.html` / `popup.js`: opções, salvas em `storage.local`.
+- `content.js`: copia as escolhas para `<html data-hide-icons="...">` e reage a mudanças.
+- `hide-icons.css`: esconde os botões conforme esse atributo. Prefira CSS a manipular
+  o DOM: a regra continua valendo quando o WhatsApp recria o elemento.
+
+Para adicionar um item: `defaults.js`, um checkbox em `popup.html` e um bloco em `hide-icons.css`.
 
 ## Seletores
 
 - O HTML do WhatsApp muda sem aviso. Se o botão voltar a aparecer, inspecione-o
-  e atualize os seletores em `hide-status.css`.
+  e atualize os seletores em `hide-icons.css`.
 - Prefira `data-icon` a `title`/`aria-label`, que podem mudar com o idioma.
 - Não use `[data-icon^="status-"]`: pode esconder ícones de recibo de mensagem.
 

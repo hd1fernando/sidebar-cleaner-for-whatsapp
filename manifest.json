@@ -1,21 +1,34 @@
 {
     "manifest_version": 2,
-    "name": "Block Whats App Status",
-    "description": "Block wpp status",
-    "version": "0.2.0",
+    "name": "Sidebar Cleaner for WhatsApp",
+    "description": "Choose which sidebar icons to hide on WhatsApp Web: Status, Channels, Communities, Calls and Meta AI.",
+    "version": "0.3.0",
     "icons": {
         "64": "icons/wpp-block.png"
     },
     "content_scripts": [
         {
-            "matches": ["https://web.whatsapp.com/*"],
-            "css": ["hide-status.css"],
-            "run_at": "document_start"
+            "matches": [
+                "https://web.whatsapp.com/*"
+            ],
+            "css": [
+                "hide-icons.css"
+            ],
+            "run_at": "document_start",
+            "js": [
+                "defaults.js",
+                "content.js"
+            ]
         }
     ],
     "browser_action": {
         "default_icon": {
             "64": "icons/wpp-block.png"
-        }
-    }
+        },
+        "default_popup": "popup.html",
+        "default_title": "Choose which icons to hide"
+    },
+    "permissions": [
+        "storage"
+    ]
 }
