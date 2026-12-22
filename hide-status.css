@@ -1,0 +1,35 @@
+/* Esconde o botão de Status e os contêineres que só existem para ele; sem
+   isso sobra um espaço vazio. O :not(:has(...)) impede que a regra suba até
+   um contêiner que também tenha outros botões. */
+
+/* Pelo ícone (não depende do idioma).
+   Não use [data-icon^="status-"]: ícones de recibo de mensagem, como
+   status-check e status-dblcheck, podem usar o mesmo prefixo. */
+header :has(
+    [data-icon="status-outline"],
+    [data-icon="status-filled"],
+    [data-icon="status-unread-outline"],
+    [data-icon="status-refreshed"],
+    [data-icon="status-filled-refreshed"]
+):not(:has([data-icon]:not(
+    [data-icon="status-outline"],
+    [data-icon="status-filled"],
+    [data-icon="status-unread-outline"],
+    [data-icon="status-refreshed"],
+    [data-icon="status-filled-refreshed"]
+))) {
+    display: none !important;
+}
+
+/* Pelo rótulo: contêineres. */
+header :has(:is(button, [role="button"]):is([title="Status"], [aria-label="Status"])):not(
+    :has(:is(button, [role="button"]):not([title="Status"], [aria-label="Status"]))
+) {
+    display: none !important;
+}
+
+/* Pelo rótulo: o próprio botão. Regra separada para continuar valendo em
+   versões do Firefox sem suporte a :has() (anteriores à 121). */
+header :is(button, [role="button"]):is([title="Status"], [aria-label="Status"]) {
+    display: none !important;
+}
