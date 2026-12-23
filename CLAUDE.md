@@ -26,10 +26,15 @@ Para adicionar um item: `defaults.js`, um checkbox em `popup.html` e um bloco em
 ## Testar
 
 - Lint: `npx web-ext lint`
+- Página simulada, antes do teste manual: monte fora do repositório um HTML com a
+  estrutura da barra lateral (`header` com botões e `data-icon`) e um `#main header`,
+  inclua o `hide-icons.css`, defina `data-hide-icons` no `<html>` e renderize com
+  `firefox --headless --no-remote --profile <pasta temporária> --screenshot <saída.png> file://<página>`.
+  Confira que só os itens escolhidos somem, sem deixar espaço.
 - Manual: em `about:debugging#/runtime/this-firefox`, carregue o `manifest.json`
   como extensão temporária e abra o WhatsApp Web (exige login).
 
 ## Publicar
 
-Aumente `version` no `manifest.json` antes de enviar uma nova versão ao AMO.
+Use `/release`. As tags não têm "v" (`0.3.0`). O envio ao AMO é manual.
 Não adicione permissões sem necessidade.
