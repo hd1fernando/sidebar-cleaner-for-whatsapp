@@ -15,8 +15,7 @@ Pare e avise o usuário se qualquer passo falhar. Não force push nem mova tags 
 
 - `git fetch origin --tags`, `git status -sb`, `git diff` e `git log <última tag>..HEAD --oneline`.
   Pare se não estiver na `master`, se ela estiver atrás do `origin` ou se não houver nada a lançar.
-- `npx --yes web-ext lint`: precisa ter 0 erros. Avisos já conhecidos: `MISSING_ADDON_ID` e
-  `MISSING_DATA_COLLECTION_PERMISSIONS`. Informe qualquer outro.
+- `npx --yes web-ext lint`: precisa ter 0 erros. Informe qualquer aviso.
 - Se o usuário ainda não disse que testou estas mudanças no WhatsApp Web real, pergunte e espere.
 
 ## 2. Versão
