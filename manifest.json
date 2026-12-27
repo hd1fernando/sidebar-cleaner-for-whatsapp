@@ -2,9 +2,11 @@
     "manifest_version": 2,
     "name": "Sidebar Cleaner for WhatsApp",
     "description": "Choose which sidebar icons to hide on WhatsApp Web: Status, Channels, Communities, Calls and Meta AI.",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "icons": {
-        "64": "icons/wpp-block.png"
+        "48": "icons/icon-48.png",
+        "96": "icons/icon-96.png",
+        "128": "icons/icon-128.png"
     },
     "content_scripts": [
         {
@@ -22,9 +24,7 @@
         }
     ],
     "browser_action": {
-        "default_icon": {
-            "64": "icons/wpp-block.png"
-        },
+        "default_icon": "icons/icon.svg",
         "default_popup": "popup.html",
         "default_title": "Choose which icons to hide"
     },

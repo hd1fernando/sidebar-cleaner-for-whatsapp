@@ -5,4 +5,11 @@ browser.storage.local.get(DEFAULTS).then((choices) => {
             browser.storage.local.set({ [input.name]: input.checked });
         });
     }
+    requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("ready")));
+});
+
+document.getElementById("report").addEventListener("click", (event) => {
+    event.preventDefault();
+    browser.tabs.create({ url: event.currentTarget.href });
+    window.close();
 });

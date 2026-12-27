@@ -2,20 +2,27 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <style>
-        :root { color-scheme: light dark; }
-        body { font: 14px system-ui, sans-serif; margin: 16px; width: 200px; }
-        h1 { font-size: 14px; margin: 0 0 8px; }
-        label { display: flex; align-items: center; gap: 8px; padding: 6px 0; cursor: pointer; }
-    </style>
+    <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-    <h1>Hide on WhatsApp Web</h1>
-    <label><input type="checkbox" name="status"> Status</label>
-    <label><input type="checkbox" name="channels"> Channels</label>
-    <label><input type="checkbox" name="communities"> Communities</label>
-    <label><input type="checkbox" name="calls"> Calls</label>
-    <label><input type="checkbox" name="meta-ai"> Meta AI</label>
+    <header>
+        <img src="icons/icon.svg" alt="" width="32" height="32">
+        <div>
+            <h1>Sidebar Cleaner</h1>
+            <p>Hide on WhatsApp Web</p>
+        </div>
+    </header>
+    <main>
+        <label>Status <input type="checkbox" role="switch" name="status"></label>
+        <label>Channels <input type="checkbox" role="switch" name="channels"></label>
+        <label>Communities <input type="checkbox" role="switch" name="communities"></label>
+        <label>Calls <input type="checkbox" role="switch" name="calls"></label>
+        <label>Meta AI <input type="checkbox" role="switch" name="meta-ai"></label>
+    </main>
+    <footer>
+        Found a problem?
+        <a id="report" href="https://github.com/hd1fernando/sidebar-cleaner-for-whatsapp/issues">Report it on GitHub</a>
+    </footer>
     <script src="defaults.js"></script>
     <script src="popup.js"></script>
 </body>
